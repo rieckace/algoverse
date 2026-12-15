@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {trace} from './twoSum';
+describe('Two Sum',()=>{for(const mode of ['brute','optimized'] as const){it(mode+' handles duplicates',()=>expect(trace({nums:[3,3],target:6},mode).at(-1)?.result).toEqual([0,1]));it(mode+' handles missing pair',()=>expect(trace({nums:[1,2],target:9},mode).at(-1)?.result).toBeNull());it(mode+' rejects invalid input',()=>expect(()=>trace({nums:[1],target:2},mode)).toThrow());it(mode+' is deterministic',()=>expect(trace({nums:[-2,4,8],target:6},mode)).toEqual(trace({nums:[-2,4,8],target:6},mode)));}});
