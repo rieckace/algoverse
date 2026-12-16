@@ -1,28 +1,24 @@
-# AlgoVerse
+# AlgoVerse Phase 3
+DSA-only local placement preparation workspace. Node 22 recommended.
 
-An interactive algorithm-learning workspace built with React, TypeScript, Vite, and Tailwind CSS. The current implementation includes a deterministic Two Sum walkthrough with validated frames and playback.
-
-Requires Node.js 20+ and npm.
-
-```sh
+```
 npm install
 npm run dev
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
+Open the Vite URL. For phone testing on a trusted LAN use `npm run dev -- --host 0.0.0.0`.
 
-Open the URL printed by Vite (normally `http://localhost:5173`). To test on a mobile device on the same trusted network, run `npm run dev -- --host 0.0.0.0` and open the printed network URL. Do not expose the development server publicly.
+## Architecture
+- `src/engine/twoSum.ts`: versioned strict Zod event contract, deterministic generator, canonical semantic validation and replay reducer. Validation compares the parsed trace with the registered algorithm's canonical events; this is intentionally specific to Two Sum. Snapshots are derived, not authoritative.
+- `src/engine/playback.ts`: independent playback hook; seek, reset, speed, play/pause.
+- `src/features/Scene3D.tsx`: lazy R3F scene with orbit controls, array blocks and map tier. 2D is default; WebGL2 probe and error boundary provide fallback. Drei text may require network access to fetch font assets.
+- `src/features/Complexity.tsx`: exact selected-operation counts, memory entry counts and growth chart. Not CPU timings or byte estimates.
+- `src/features/Workspace.tsx`: synchronized views, prediction prompt, custom inputs and instant approach switching (resets timeline).
+- Existing local revision/profile storage retained. No backend or AI execution.
 
-## Scripts
+Only Two Sum is implemented. Other patterns remain planned. Events trace meaningful algorithm operations, not every Python interpreter instruction. 3D changes are discrete step updates, not tweened transitions. Input length capped at 30. No-match inputs are supported. Hash complexity assumes expected constant-time operations.
 
-- `npm run dev` starts the local development server.
-- `npm test` runs the engine tests.
-- `npm run build` type-checks the project and creates a production bundle in `dist/`.
-- `npm run preview` serves the production bundle locally.
-
-## Project layout
-
-- `src/engine/` contains the Two Sum algorithm, frame contracts, and tests.
-- `src/features/` contains the learning workspace.
-- `src/lib/` contains the versioned local-storage adapter.
-- `src/main.tsx` and `src/style.css` contain the application entry point and styles.
-
-The app currently stores its small profile in local storage. Python snippets are illustrative and are not executed. There is no backend, authentication, or cloud storage.
+Tests supplied but dependency installation in the authoring environment was blocked by missing npm cache packages; build, Vitest, WebGL and browser tests are not verified. Run commands above before relying on this release.
