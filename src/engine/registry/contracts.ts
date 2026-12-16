@@ -1,7 +1,8 @@
 import {z} from 'zod';
 export const Approach = z.enum(['brute','optimized']);
 export type Approach = z.infer<typeof Approach>;
-export const ArrayScene = z.object({kind:z.literal('array'),values:z.array(z.number().finite()),active:z.array(z.number().int().nonnegative()),highlighted:z.array(z.number().int().nonnegative()),entries:z.array(z.tuple([z.number().finite(),z.number().finite()]))}).strict().superRefine((s,ctx)=>{for(const i of [...s.active,...s.highlighted])if(i>=s.values.length)ctx.addIssue({code:z.ZodIssueCode.custom,message:'Scene index out of bounds'});});
+const Cell=z.union([z.number().finite(),z.string().max(60)]);
+export const ArrayScene = z.object({kind:z.literal('array'),values:z.array(Cell),active:z.array(z.number().int().nonnegative()),highlighted:z.array(z.number().int().nonnegative()),entries:z.array(z.tuple([Cell,z.number().finite()]))}).strict().superRefine((s,ctx)=>{for(const i of [...s.active,...s.highlighted])if(i>=s.values.length)ctx.addIssue({code:z.ZodIssueCode.custom,message:'Scene index out of bounds'});});
 export type ArrayScene = z.infer<typeof ArrayScene>;
 export interface AlgorithmDefinition<I,T,F,S> {
  readonly id:string; readonly title:string; readonly pattern:string; readonly keywords:readonly string[];

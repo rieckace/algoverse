@@ -1,0 +1,3 @@
+import {expect,it} from 'vitest';import {execute} from './contracts';import {practiceDefinition,type PracticeId} from './practice';
+const cases:[PracticeId,string,string,boolean][]=[['contains-duplicate','1,2,1','',true],['contains-duplicate','1,2','',false],['valid-anagram','aab','aba',true],['valid-anagram','aab','abb',false],['valid-palindrome','A,b,a','',true],['valid-palindrome','ab','',false]];
+for(const [id,first,second,result] of cases)for(const mode of ['brute','optimized'] as const)it(`${id} ${first} ${mode}`,()=>{const d=practiceDefinition(id);const run=execute(d,{first,second},mode);expect(run.frames.at(-1)?.result).toBe(result);expect(run.frames).toEqual(execute(d,{first,second},mode).frames);expect(()=>d.validate({...run.timeline,frames:[]})).toThrow();});
