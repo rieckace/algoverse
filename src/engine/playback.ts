@@ -1,0 +1,3 @@
+import {useEffect,useState} from 'react';
+export function clampStep(step:number,length:number){return Math.max(0,Math.min(length-1,Math.trunc(step)));}
+export function usePlayback(length:number){const [step,setStep]=useState(0),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1);const seek=(n:number)=>{setPlaying(false);setStep(clampStep(n,length));};useEffect(()=>{if(!playing)return;if(step>=length-1){setPlaying(false);return;}const timer=window.setTimeout(()=>setStep(s=>clampStep(s+1,length)),850/speed);return()=>window.clearTimeout(timer)},[playing,step,speed,length]);return {step,playing,speed,setSpeed,seek,reset:()=>seek(0),toggle:()=>{if(step>=length-1)setStep(0);setPlaying(p=>!p)}};}
